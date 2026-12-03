@@ -1,20 +1,26 @@
 class Solution {
 public:
-    int trap(vector<int>& height) {
-        int n = height.size();
-        vector<int> leftMax(n), rightMax(n);
-      
-        leftMax[0] = height[0];
-        rightMax[n - 1] = height[n - 1];
-      
-        for (int i = 1; i < n; ++i) {
-            leftMax[i] = max(leftMax[i - 1], height[i]);
-            rightMax[n - i - 1] = max(rightMax[n - i], height[n - i - 1]);
+    int trap(vector<int>& h) {
+        int l = 0;
+        int r = h.size() - 1;
+        int lmax = INT_MIN;
+        int rmax = INT_MIN;
+        int ans = 0;
+
+        while (l < r) {
+            lmax = max(lmax, h[l]);
+            rmax = max(rmax, h[r]);
+
+            if (lmax <= rmax) {
+                ans += lmax - h[l];
+                l++;
+            } 
+            else {
+                ans += rmax - h[r];
+                r--;
+            }
         }
-        int totalWater = 0;
-        for (int i = 0; i < n; ++i) {
-            totalWater += min(leftMax[i], rightMax[i]) - height[i];
-        }
-        return totalWater;
+
+        return ans;
     }
 };
