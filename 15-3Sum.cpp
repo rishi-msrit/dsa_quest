@@ -1,45 +1,34 @@
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
+        vector<vector<int>> res;
         sort(nums.begin(), nums.end());
 
-        vector<vector<int>> result;
-        int size = nums.size();
-
-        for (int first = 0; first < size - 2 && nums[first] <= 0; ++first) {
-            if (first > 0 && nums[first] == nums[first - 1]) {
+        for (int i = 0; i < nums.size(); i++) {
+            if (i > 0 && nums[i] == nums[i-1]) {
                 continue;
             }
-            int left = first + 1;
-            int right = size - 1;
+            
+            int j = i + 1;
+            int k = nums.size() - 1;
 
-            while (left < right) {
-                int currentSum = nums[first] + nums[left] + nums[right];
+            while (j < k) {
+                int total = nums[i] + nums[j] + nums[k];
 
-                if (currentSum < 0) {
-                    ++left;
-                } else if (currentSum > 0) {
-                    --right;
+                if (total > 0) {
+                    k--;
+                } else if (total < 0) {
+                    j++;
                 } else {
-                    result.push_back({nums[first], nums[left], nums[right]});
+                    res.push_back({nums[i], nums[j], nums[k]});
+                    j++;
 
-                    // Move both pointers
-                    ++left;
-                    --right;
-
-                    // Skip duplicate values for the second number
-                    while (left < right && nums[left] == nums[left - 1]) {
-                        ++left;
-                    }
-
-                    // Skip duplicate values for the third number
-                    while (left < right && nums[right] == nums[right + 1]) {
-                        --right;
+                    while (nums[j] == nums[j-1] && j < k) {
+                        j++;
                     }
                 }
             }
         }
-
-        return result;
+        return res;        
     }
 };
